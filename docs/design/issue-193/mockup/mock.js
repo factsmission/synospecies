@@ -28,34 +28,40 @@ export function header(active) {
 }
 
 /**
- * node: { name, rank, uri?, syn?, n?, withSyn?, open?, children?, bucket?,
- *         current?, focus?, pendingCounts?, tools?, italic? }
+ * node: { name, rank, col?, tn?, auth?, data?, syn?, n?, withT?, open?,
+ *         children?, group?, current?, pendingCounts?, tools?, after?, tag? }
+ * data: treatments have a name matching this CoL taxon.
  */
+const COL = "https://www.catalogueoflife.org/data/taxon/";
 export function node(n) {
-  const italic = n.italic ?? ["genus", "species"].includes(n.rank);
+  const italic = ["genus", "species"].includes(n.rank);
   const expandable = n.rank !== "species";
   const twisty = expandable
     ? `<button class="twisty" aria-expanded="${!!n.open}" aria-label="${
       n.open ? "Collapse" : "Expand"
     } ${n.name}">${chevron}</button>`
     : `<span class="leaf-dot">·</span>`;
-  const href = n.uri
-    ? `index.html?q=${encodeURIComponent(TN + n.uri)}`
+  const href = n.col
+    ? `index.html?q=${encodeURIComponent(COL + n.col)}`
+    : n.tn
+    ? `index.html?q=${encodeURIComponent(TN + n.tn)}`
     : "#";
-  const name = n.bucket
+  const name = n.group
     ? `<span class="name-text">${n.name}</span>`
-    : `<a class="name${italic ? " italic" : ""}" href="${href}"
-         title="Show synonyms of ${n.full ?? n.name}">${n.name}</a>`;
-  const rank = n.bucket ? "" : `<span class="rank">${n.rank}</span>`;
+    : `<a class="name${italic ? " italic" : ""}${n.data ? "" : " nodata"}" href="${href}"
+         title="Show ${n.name} in the synonym viewer">${n.name}</a>`;
+  const auth = n.auth ? `<span class="auth">${n.auth}</span>` : "";
+  const rank = n.group ? "" : `<span class="rank">${n.rank}</span>`;
+  const tag = n.tag ? `<span class="tag">${n.tag}</span>` : "";
   const syn = n.syn
-    ? `<a class="syn" href="${href}" title="Treatments give synonyms for this name">synonyms</a>`
+    ? `<a class="syn" href="${href}" title="Synonyms are known for this taxon">synonyms</a>`
     : "";
   let counts = "";
   if (n.pendingCounts) counts = `<span class="pending"></span>`;
   else if (n.n !== undefined) {
-    counts = n.withSyn === undefined
-      ? `${fmt(n.n)}<span class="long"> names</span>`
-      : `<b>${fmt(n.withSyn)}</b> / ${fmt(n.n)}<span class="long"> names</span>`;
+    counts = n.withT === undefined
+      ? `${fmt(n.n)}`
+      : `<b>${fmt(n.withT)}</b> / ${fmt(n.n)}<span class="long"> species</span>`;
   }
   const kids = n.open
     ? `<ul role="group">${n.tools ?? ""}${(n.children ?? []).map(node).join("")}${
@@ -63,14 +69,14 @@ export function node(n) {
     }</ul>`
     : "";
   return `<li role="treeitem" aria-expanded="${!!n.open}">
-    <div class="node${n.bucket ? " bucket" : ""}${n.current ? " current" : ""}${
-    n.focus ? " focus" : ""
-  }">${twisty}<span class="label">${name}${rank}${syn}</span><span class="counts">${counts}</span></div>
+    <div class="node${n.group ? " bucket" : ""}${n.current ? " current" : ""}">${twisty}<span class="label">${name}${auth}${rank}${tag}${syn}</span><span class="counts">${counts}</span></div>
     ${kids}</li>`;
 }
 
 export const legend = `<div class="tree-legend">
-  <span><a class="syn">synonyms</a> treatments give synonyms for this name</span>
-  <span>Click a name to open it in the synonym viewer, the arrow to show its subtaxa.</span>
-  <span class="cols"><b style="color:var(--accent)">with synonyms</b> / names in this taxon</span>
+  <span><b style="color:var(--accent)">Name</b> has treatment data</span>
+  <span><span style="color:var(--text-color-muted)">Name</span> in the Catalogue of Life only</span>
+  <span><a class="syn">synonyms</a> synonyms are known</span>
+  <label class="only"><input type="checkbox"> Only taxa with treatment data</label>
+  <span class="cols"><b style="color:var(--accent)">with treatments</b> / species in CoL</span>
 </div>`;

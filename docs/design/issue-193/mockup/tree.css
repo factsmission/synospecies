@@ -116,6 +116,19 @@ syno-tree ul ul {
 
 .label a.name { font-weight: 600; }
 .label a.name.italic { font-style: italic; }
+/* taxa of the Catalogue of Life for which no treatment gives a name */
+.label a.name.nodata { color: var(--text-color-muted); font-weight: 400; }
+.auth { color: var(--text-color-muted); font-size: 0.8rem; }
+.tag {
+  border: 1px solid var(--text-color-muted);
+  border-radius: 1rem;
+  color: var(--text-color-muted);
+  font-size: 0.72rem;
+  line-height: 1.15rem;
+  padding: 0 0.5rem;
+  white-space: nowrap;
+}
+.tree-legend .only { align-items: center; color: var(--text-color); display: inline-flex; gap: 0.3rem; }
 
 .rank {
   color: var(--text-color-muted);
@@ -226,7 +239,10 @@ syno-tree ul ul {
 @media (max-width: 36rem) {
   .counts .long { display: none; }
   .tree-legend .cols { display: none; }
-  syno-tree ul ul { margin-left: 0.7rem; padding-left: 0.25rem; }
+  /* the CoL tree is deep: indent less */
+  syno-tree ul ul { margin-left: 0.5rem; padding-left: 0; }
+  .auth { display: none; }
+  .node { grid-template-columns: 1.3rem minmax(0, 1fr) auto; }
   .node { gap: 0.3rem; padding-right: 0.25rem; }
 }
 
