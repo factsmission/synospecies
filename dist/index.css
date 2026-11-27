@@ -620,3 +620,300 @@ button.icon,
 .gray {
   color: #666666;
 }
+/* THE TAXA TREE */
+
+syno-tree {
+  display: block;
+  margin-bottom: 2rem;
+
+  .tree-intro {
+    margin: 1.2rem 0 0.8rem;
+
+    h2 {
+      font-size: 1.4rem;
+      margin: 0 0 0.3rem;
+    }
+
+    p {
+      color: var(--text-color-muted);
+      margin: 0;
+      max-width: 52rem;
+    }
+  }
+
+  .tree-legend {
+    align-items: center;
+    border-block: 1px solid var(--nav-background);
+    color: var(--text-color-muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    gap: 0.3rem 1.4rem;
+    margin-bottom: 0.3rem;
+    padding: 0.45rem 0.4rem;
+
+    label {
+      align-items: center;
+      color: var(--text-color);
+      display: inline-flex;
+      gap: 0.3rem;
+    }
+  }
+
+  .tree-notice {
+    background: var(--highlight-background);
+    border: 1px solid var(--accent-mild);
+    border-radius: 0.6rem;
+    padding: 0.5rem 1rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* subtaxa are indented below the arrow of their parent, with a guide line */
+  ul ul {
+    border-left: 1px solid light-dark(#d8d8d8, #444444);
+    margin-left: 0.95rem;
+    padding-left: 0.55rem;
+  }
+
+  li[role="treeitem"] {
+    outline: none;
+
+    &:focus-visible > .node {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+  }
+
+  .node {
+    align-items: center;
+    border-radius: 0.5rem;
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    min-height: 2rem;
+    padding: 0.1rem 0.5rem 0.1rem 0.1rem;
+
+    &:hover {
+      background: var(--nav-background);
+    }
+
+    &.current {
+      background: var(--highlight-background);
+    }
+  }
+
+  .twisty {
+    align-items: center;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: var(--text-color);
+    cursor: pointer;
+    display: inline-flex;
+    height: 1.5rem;
+    justify-content: center;
+    padding: 0;
+    width: 1.5rem;
+
+    s-icon {
+      height: 1.25rem;
+      transition: rotate 0.1s;
+    }
+
+    &[aria-expanded="true"] s-icon {
+      rotate: 90deg;
+    }
+
+    &:hover {
+      background: var(--button-hover);
+    }
+  }
+
+  .leaf-dot {
+    color: var(--text-color-muted);
+    text-align: center;
+  }
+
+  .label {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.6rem;
+    min-width: 0;
+  }
+
+  /* names are neutral until it is known whether treatments give them */
+  .name {
+    color: var(--text-color);
+
+    &.italic {
+      font-style: italic;
+    }
+
+    &.data {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* taxa of the Catalogue of Life for which no treatment gives a name */
+    &.nodata {
+      color: var(--text-color-muted);
+    }
+  }
+
+  .auth {
+    color: var(--text-color-muted);
+    font-size: 0.8rem;
+  }
+
+  .rank {
+    color: var(--text-color-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* the marker for taxa with synonyms */
+  .syn {
+    align-items: center;
+    background: var(--highlight-background);
+    border: 1px solid var(--accent-mild);
+    border-radius: 1rem;
+    color: var(--accent) !important;
+    display: inline-flex;
+    font-size: 0.72rem;
+    font-weight: 600;
+    gap: 0.25rem;
+    line-height: 1.15rem;
+    padding: 0 0.5rem 0 0.35rem;
+    white-space: nowrap;
+
+    &::before {
+      background: var(--accent);
+      border-radius: 50%;
+      content: "";
+      height: 0.5rem;
+      width: 0.5rem;
+    }
+  }
+
+  /* groups of taxa below a taxon */
+  .node.group .name-text {
+    color: var(--text-color-muted);
+    cursor: pointer;
+    font-style: italic;
+  }
+
+  .tree-row-tools {
+    align-items: center;
+    color: var(--text-color-muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    gap: 0.5rem 0.8rem;
+    padding: 0.3rem 0.5rem 0.3rem 2.1rem;
+
+    input[type="text"] {
+      background: var(--body-background);
+      border: 1px solid var(--accent-mild);
+      border-radius: 4px;
+      color: var(--text-color);
+      font-size: 0.9rem;
+      line-height: 1.5rem;
+      max-width: 100%;
+      padding: 0 6px;
+      width: 16rem;
+    }
+
+    button {
+      background: var(--accent-mild);
+      border: 1px solid var(--accent-mild);
+      border-radius: 0.6rem;
+      color: var(--text-color);
+      font-size: 0.85rem;
+      line-height: 1.6rem;
+      padding: 0 0.7rem;
+
+      &:hover,
+      &:focus {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--body-background);
+      }
+    }
+
+    progress {
+      width: 6rem;
+    }
+
+    .error {
+      color: light-dark(#c62828, #ff8a80);
+    }
+  }
+
+  /* the Catalogue of Life tree is deep: indent less on narrow screens */
+  @media (max-width: 36rem) {
+    ul ul {
+      margin-left: 0.5rem;
+      padding-left: 0;
+    }
+
+    .node {
+      gap: 0.3rem;
+      grid-template-columns: 1.3rem minmax(0, 1fr);
+      padding-right: 0.25rem;
+    }
+
+    .auth {
+      display: none;
+    }
+
+    .tree-row-tools {
+      padding-left: 1.6rem;
+    }
+  }
+}
+
+/* the classification of the searched name in the synonym viewer */
+syno-classification {
+  display: block;
+
+  nav {
+    align-items: center;
+    background: var(--nav-background);
+    border-radius: 0.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    gap: 0.2rem 0.4rem;
+    margin: 1rem 0;
+    padding: 0.5rem 0.8rem;
+  }
+
+  .sep {
+    color: var(--text-color-muted);
+  }
+
+  .crumb {
+    white-space: nowrap;
+  }
+
+  .crumb .rank {
+    color: var(--text-color-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    margin-right: 0.25rem;
+    text-transform: uppercase;
+  }
+
+  .in-tree {
+    font-weight: 600;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+}

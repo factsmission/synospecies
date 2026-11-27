@@ -5,6 +5,8 @@ import { type NameState, type NonexistentTreatment } from "../types.ts";
 import type { SynonymGroup, Treatment } from "@plazi/synolib";
 import "./Timeline.ts";
 import "./SynoName.ts";
+import "./Classification.ts";
+import { isColTaxon, isIri } from "../taxonomy.ts";
 
 enum sortOrder {
   Found,
@@ -42,6 +44,15 @@ export class SynoMain extends LitElement {
   @property({ attribute: false })
   accessor synoGroup: SynonymGroup | null = null;
 
+  /** The SPARQL endpoint the results come from. */
+  @property()
+  accessor endpoint = "";
+
+  /** The Catalogue of Life taxon of the searched name, once known. */
+  @state()
+  protected accessor colTaxon: string | null =
+    isColTaxon(params.get("q") ?? "") ? params.get("q") : null;
+
   @state()
   protected accessor isWaiting = false;
   @state()
@@ -65,8 +76,11 @@ export class SynoMain extends LitElement {
     open: boolean;
   }[] = [];
 
+  // links from the taxa tree search by IRI and give the name to show
   @state()
-  protected accessor NAME = params.get("q");
+  protected accessor NAME = isIri(params.get("q") ?? "") && params.get("label")
+    ? params.get("label")
+    : params.get("q");
 
   @state()
   protected accessor timeEnd: number | null = null;
@@ -88,6 +102,16 @@ export class SynoMain extends LitElement {
         !this.hasMultipleKingdoms && multipleKingdoms !== name.kingdom
       ) {
         this.hasMultipleKingdoms = true;
+      }
+      if (this.colTaxon === null && name.justification.searchTerm) {
+        // where the searched name is a synonym in CoL, its accepted taxon is
+        // the one with a place in the classification
+        const col = name.col ??
+          name.authorizedNames.find((a) => a.col)?.col;
+        const uri = [col?.acceptedURI, col?.colURI].find((uri) =>
+          uri !== undefined && isColTaxon(uri)
+        );
+        if (uri) this.colTaxon = uri;
       }
       const openable = name.authorizedNames.length > 0 &&
         (name.authorizedNames.length > 1 ||
@@ -260,6 +284,13 @@ export class SynoMain extends LitElement {
     }
 
     return html`
+    ${
+      this.colTaxon && this.endpoint
+        ? html`<syno-classification .endpoint=${this.endpoint} .server=${
+          params.get("server")
+        } .taxon=${this.colTaxon}></syno-classification>`
+        : nothing
+    }
     <div class="result-header">
       <div class="status">
       ${
