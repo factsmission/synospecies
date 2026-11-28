@@ -10,7 +10,9 @@ The static site is written to `dist/`. For development, run
 
     deno task serve
 
-to serve `dist/` with live reload.
+to serve `dist/` with live reload. The unit tests are run with
+
+    deno task test
 
 # About
 

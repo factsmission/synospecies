@@ -12,6 +12,7 @@
   "imports": {
     "@luca/esbuild-deno-loader": "jsr:@luca/esbuild-deno-loader@^0.11.0",
     "@plazi/synolib": "jsr:@plazi/synolib@^3.5.0",
+    "@std/assert": "jsr:@std/assert@^1.0.13",
     "@std/collections": "jsr:@std/collections@^1.0.9",
     "yasqe": "npm:@triply/yasqe@^4.2.28",
     "yasr": "npm:@triply/yasr@^4.2.28",
@@ -27,6 +28,7 @@
   },
   "tasks": {
     "serve": "deno run --allow-read --allow-write --allow-env --allow-run build.ts serve",
-    "build": "deno run --allow-read --allow-write --allow-env --allow-run build.ts build"
+    "build": "deno run --allow-read --allow-write --allow-env --allow-run build.ts build",
+    "test": "deno test src/"
   }
 }

@@ -49,6 +49,8 @@ const icon = {
     '<path fill="currentcolor" d="m600-216-51-51 177-177H96v-72h630L549-693l51-51 264 264-264 264Z"/>',
   west:
     '<path fill="currentcolor" d="M360-216 96-480l264-264 51 51-177 177h630v72H234l177 177-51 51Z"/>',
+  chevron:
+    '<path fill="currentcolor" d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/>',
   empty: '<path fill="currentcolor" d=""/>',
 
   Plantae:
